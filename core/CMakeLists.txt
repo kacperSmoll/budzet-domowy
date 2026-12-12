@@ -1,6 +1,7 @@
 # Wygenerowane z pomocą: Claude – konfiguracja biblioteki core, sprawdzona ręcznie
 add_library(budzet_core
         src/Wersja.cpp
+        src/Kwota.cpp
 )
 
 target_include_directories(budzet_core PUBLIC include)

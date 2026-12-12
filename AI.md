@@ -13,3 +13,5 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | tymczasowy program konsolowy | `app/CMakeLists.txt`, `app/main.cpp` | uruchomienie programu lokalnie i z paczki |
 | Claude | statyczna biblioteka uruchomieniowa MSVC | `CMakeLists.txt`, `tests/CMakeLists.txt` | budowanie, testy, `dumpbin /dependents` |
 | Claude | pipeline wydania | `.github/workflows/release.yml` | próbne wydanie na GitHub Actions, uruchomienie programu z pobranej paczki |
+| Claude | hierarchia wyjątków i klasa Kwota | `core/include/budzet/Wyjatki.hpp`, `core/include/budzet/Kwota.hpp`, `core/src/Kwota.cpp` | 26 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
+| Claude | testy klasy Kwota | `tests/TestKwota.cpp` | uruchomienie lokalnie i w CI; przegląd przypadków brzegowych |

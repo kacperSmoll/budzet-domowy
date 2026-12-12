@@ -66,7 +66,8 @@ _Do uzupełnienia._
 ## Mapa koncepcji obiektowych
 | Koncepcja | Klasy i pliki | Uzasadnienie |
 |---|---|---|
-| _do uzupełnienia_ | | |
+| Hermetyzacja | `Kwota` (`core/include/budzet/Kwota.hpp`, `core/src/Kwota.cpp`) | wartość jest w prywatnym polu `grosze_`, a konstruktor z liczbą groszy jest prywatny; obiekt tworzy się przez `zGroszy()` i `zTekstu()`, a `zTekstu()` odrzuca błędny format, więc nie da się utworzyć kwoty z niepoprawnych danych tekstowych |
+| Obsługa błędów | `BladBudzetu`, `NieprawidlowaKwota` (`core/include/budzet/Wyjatki.hpp`) | własne wyjątki z opisem błędu; wspólna klasa bazowa pozwala obsłużyć wszystkie błędy programu w jednym miejscu, a klasy pochodne określają rodzaj błędu |
 
 ## Rejestr użycia LLM
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
@@ -80,3 +81,6 @@ _Do uzupełnienia._
 | `app/CMakeLists.txt`, `app/main.cpp` | Claude | wygenerowany tymczasowy program konsolowy; sprawdzony uruchomieniem |
 | `CMakeLists.txt`, `tests/CMakeLists.txt` – statyczna biblioteka uruchomieniowa MSVC | Claude | wygenerowana zmiana konfiguracji; sprawdzona budowaniem, testami i `dumpbin /dependents` |
 | `.github/workflows/release.yml` | Claude | wygenerowany pipeline wydania; sprawdzony próbnym wydaniem |
+| `core/include/budzet/Wyjatki.hpp` | Claude | wygenerowana hierarchia wyjątków; sprawdzona testami |
+| `core/include/budzet/Kwota.hpp`, `core/src/Kwota.cpp` | Claude | wygenerowana klasa `Kwota`; sprawdzona 26 testami jednostkowymi |
+| `tests/TestKwota.cpp` | Claude | wygenerowane testy, w tym przypadki brzegowe i błędne dane; sprawdzone uruchomieniem lokalnie i w CI |
