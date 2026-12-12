@@ -13,6 +13,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(budzet_testy
         TestWersja.cpp
+        TestKwota.cpp
 )
 
 target_link_libraries(budzet_testy PRIVATE budzet_core GTest::gtest_main)
