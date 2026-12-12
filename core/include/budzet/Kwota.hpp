@@ -35,6 +35,7 @@ namespace budzet {
 
         bool jestZerowa() const noexcept { return grosze_ == 0; }
         bool jestDodatnia() const noexcept { return grosze_ > 0; }
+        bool jestUjemna() const noexcept { return grosze_ < 0; }
 
         Kwota operator+(Kwota inna) const noexcept { return Kwota(grosze_ + inna.grosze_); }
         Kwota operator-(Kwota inna) const noexcept { return Kwota(grosze_ - inna.grosze_); }
