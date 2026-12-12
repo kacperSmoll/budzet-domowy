@@ -10,3 +10,6 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | konfiguracja budowania i testów | `CMakeLists.txt`, `core/CMakeLists.txt`, `tests/CMakeLists.txt` | budowanie lokalne (CLion i terminal, MSVC) i w GitHub Actions |
 | Claude | funkcja wersji i test kontrolny | `core/include/budzet/Wersja.hpp`, `core/src/Wersja.cpp`, `tests/TestWersja.cpp` | uruchomienie testów lokalnie i w CI |
 | Claude | pipeline CI | `.github/workflows/ci.yml` | zielony przebieg na GitHub Actions |
+| Claude | tymczasowy program konsolowy | `app/CMakeLists.txt`, `app/main.cpp` | uruchomienie programu lokalnie i z paczki |
+| Claude | statyczna biblioteka uruchomieniowa MSVC | `CMakeLists.txt`, `tests/CMakeLists.txt` | budowanie, testy, `dumpbin /dependents` |
+| Claude | pipeline wydania | `.github/workflows/release.yml` | próbne wydanie na GitHub Actions, uruchomienie programu z pobranej paczki |

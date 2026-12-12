@@ -21,6 +21,35 @@ Programowanie Obiektowe (AGH, AiR, 2026/2027).
 - Visual Studio Build Tools 2022 lub 2026 z obciążeniem „Programowanie aplikacji klasycznych w C++”,
 - CMake 3.24 lub nowszy (dołączony do Build Tools).
 
+GoogleTest jest pobierany automatycznie przy pierwszej konfiguracji (wymaga internetu).
+
+W **x64 Native Tools Command Prompt for VS** (lub Developer PowerShell for VS), w katalogu projektu:
+
+```
+cmake -S . -B build
+cmake --build build --config Release
+```
+
+Uruchomienie zbudowanego programu:
+
+```
+build\app\Release\BudzetDomowy.exe
+```
+
+Obecnie jest to tymczasowa wersja konsolowa; interfejs graficzny zostanie dodany w kolejnych wersjach.
+
+## Pobranie gotowego programu
+
+Gotowe paczki znajdują się w zakładce **Releases** repozytorium, jako pliki
+`budzet-domowy-vX.Y.Z-windows-x64.zip`. Wystarczy rozpakować archiwum i uruchomić
+`BudzetDomowy.exe`. Program nie wymaga instalacji ani dodatkowych bibliotek.
+
+## Wydania
+
+Pipeline wydania (`.github/workflows/release.yml`) uruchamia się po wypchnięciu tagu
+w formacie `vX.Y.Z`. Buduje projekt, uruchamia testy, pakuje program do archiwum .zip
+z numerem wersji w nazwie i publikuje je jako GitHub Release.
+
 ## Testy
 
 Po zbudowaniu projektu wszystkie testy uruchamia jedno polecenie:
@@ -48,3 +77,6 @@ _Do uzupełnienia._
 | `core/include/budzet/Wersja.hpp`, `core/src/Wersja.cpp` | Claude | wygenerowana funkcja `wersjaProgramu()`; sprawdzona testami |
 | `tests/TestWersja.cpp` | Claude | wygenerowany test kontrolny; sprawdzony uruchomieniem lokalnie i w CI |
 | `.github/workflows/ci.yml` | Claude | wygenerowany pipeline CI; sprawdzony zielonym przebiegiem na GitHub Actions |
+| `app/CMakeLists.txt`, `app/main.cpp` | Claude | wygenerowany tymczasowy program konsolowy; sprawdzony uruchomieniem |
+| `CMakeLists.txt`, `tests/CMakeLists.txt` – statyczna biblioteka uruchomieniowa MSVC | Claude | wygenerowana zmiana konfiguracji; sprawdzona budowaniem, testami i `dumpbin /dependents` |
+| `.github/workflows/release.yml` | Claude | wygenerowany pipeline wydania; sprawdzony próbnym wydaniem |
