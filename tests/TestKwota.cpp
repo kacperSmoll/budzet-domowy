@@ -148,3 +148,17 @@ TEST(KwotaPorownania, PorownujePoWartosci) {
     EXPECT_EQ(Kwota::zTekstu("5"), Kwota::zGroszy(500));
     EXPECT_NE(Kwota::zGroszy(1), Kwota::zGroszy(2));
 }
+
+TEST(Kwota, JestUjemna) {
+    // ujemna
+    EXPECT_TRUE(budzet::Kwota::zGroszy(-1).jestUjemna());
+    EXPECT_TRUE(budzet::Kwota::zTekstu("-12,50").jestUjemna());
+
+    // zerowa
+    EXPECT_FALSE(budzet::Kwota::zGroszy(0).jestUjemna());
+    EXPECT_FALSE(budzet::Kwota::zTekstu("-0,00").jestUjemna()); // "-0" to zero, a nie kwota ujemna
+
+    // dodatnia
+    EXPECT_FALSE(budzet::Kwota::zGroszy(1).jestUjemna());
+    EXPECT_FALSE(budzet::Kwota::zTekstu("12,50").jestUjemna());
+}
