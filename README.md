@@ -66,8 +66,10 @@ _Do uzupełnienia._
 ## Mapa koncepcji obiektowych
 | Koncepcja | Klasy i pliki | Uzasadnienie |
 |---|---|---|
-| Hermetyzacja | `Kwota` (`core/include/budzet/Kwota.hpp`, `core/src/Kwota.cpp`) | wartość jest w prywatnym polu `grosze_`, a konstruktor z liczbą groszy jest prywatny; obiekt tworzy się przez `zGroszy()` i `zTekstu()`, a `zTekstu()` odrzuca błędny format, więc nie da się utworzyć kwoty z niepoprawnych danych tekstowych |
-| Obsługa błędów | `BladBudzetu`, `NieprawidlowaKwota` (`core/include/budzet/Wyjatki.hpp`) | własne wyjątki z opisem błędu; wspólna klasa bazowa pozwala obsłużyć wszystkie błędy programu w jednym miejscu, a klasy pochodne określają rodzaj błędu |
+| Hermetyzacja | `Kwota`, `Kategoria`, `Transakcja`, `Ewidencja` (`core/include/budzet/`, `core/src/`) | dane są w prywatnych polach; `Kwota` tworzy się tylko przez `zGroszy()` i `zTekstu()`, konstruktory `Kategoria` i `Transakcja` odrzucają niepoprawne dane, a `Ewidencja` udostępnia dane tylko do odczytu i zmienia je wyłącznie metodami, które pilnują spójności (unikalne kategorie, istniejąca kategoria transakcji) |
+| Kompozycja | `Transakcja`, `Ewidencja` (`core/include/budzet/Transakcja.hpp`, `Ewidencja.hpp`) | transakcja składa się z obiektów `Kwota` i `Kategoria`; ewidencja zawiera kolekcje kategorii i transakcji i zarządza nimi |
+| Dziedziczenie | `BladBudzetu` → `NieprawidlowaKwota`, `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji` (`core/include/budzet/Wyjatki.hpp`) | klasy pochodne określają rodzaj błędu, a wspólna baza pozwala obsłużyć wszystkie błędy programu jednym blokiem `catch` |
+| Obsługa błędów | `Wyjatki.hpp` oraz konstruktory i metody klas domenowych | własne wyjątki z opisem błędu zgłaszane konsekwentnie przy każdej próbie utworzenia obiektu z niepoprawnych danych lub wykonania niedozwolonej operacji |
 
 ## Rejestr użycia LLM
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
@@ -84,3 +86,8 @@ _Do uzupełnienia._
 | `core/include/budzet/Wyjatki.hpp` | Claude | wygenerowana hierarchia wyjątków; sprawdzona testami |
 | `core/include/budzet/Kwota.hpp`, `core/src/Kwota.cpp` | Claude | wygenerowana klasa `Kwota`; sprawdzona 26 testami jednostkowymi |
 | `tests/TestKwota.cpp` | Claude | wygenerowane testy, w tym przypadki brzegowe i błędne dane; sprawdzone uruchomieniem lokalnie i w CI |
+| `core/include/budzet/Tekst.hpp`, `core/src/Tekst.cpp`, `tests/TestTekst.cpp` | Claude | wygenerowane funkcje pomocnicze i testy; sprawdzone uruchomieniem testów |
+| `core/include/budzet/Kategoria.hpp`, `core/src/Kategoria.cpp`, `tests/TestKategoria.cpp` | Claude | wygenerowana klasa i testy; sprawdzone uruchomieniem testów |
+| `core/include/budzet/Transakcja.hpp`, `core/src/Transakcja.cpp`, `tests/TestTransakcja.cpp` | Claude | wygenerowana klasa i testy; sprawdzone uruchomieniem testów |
+| `core/include/budzet/Ewidencja.hpp`, `core/src/Ewidencja.cpp`, `tests/TestEwidencja.cpp` | Claude | wygenerowana klasa i testy; sprawdzone uruchomieniem 19 testów |
+| `core/include/budzet/Wyjatki.hpp` – `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji` | Claude | wygenerowane klasy wyjątków; sprawdzone testami |
