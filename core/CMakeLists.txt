@@ -3,6 +3,7 @@ add_library(budzet_core
         src/Wersja.cpp
         src/Tekst.cpp
         src/Kwota.cpp
+        src/Kategoria.cpp
 )
 
 target_include_directories(budzet_core PUBLIC include)

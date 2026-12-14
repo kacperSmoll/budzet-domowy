@@ -13,8 +13,9 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(budzet_testy
         TestWersja.cpp
-        TestTekst.cppgit add core/include/budzet/Tekst.hpp core/src/Tekst.cpp tests/TestTekst.cpp core/CMakeLists.txt tests/CMakeLists.txt
+        TestTekst.cpp
         TestKwota.cpp
+        TestKategoria.cpp
 )
 
 target_link_libraries(budzet_testy PRIVATE budzet_core GTest::gtest_main)
