@@ -4,6 +4,7 @@ add_library(budzet_core
         src/Tekst.cpp
         src/Kwota.cpp
         src/Kategoria.cpp
+        src/Transakcja.cpp
 )
 
 target_include_directories(budzet_core PUBLIC include)

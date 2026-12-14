@@ -16,6 +16,7 @@ add_executable(budzet_testy
         TestTekst.cpp
         TestKwota.cpp
         TestKategoria.cpp
+        TestTransakcja.cpp
 )
 
 target_link_libraries(budzet_testy PRIVATE budzet_core GTest::gtest_main)
