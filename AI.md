@@ -15,3 +15,5 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | pipeline wydania | `.github/workflows/release.yml` | próbne wydanie na GitHub Actions, uruchomienie programu z pobranej paczki |
 | Claude | hierarchia wyjątków i klasa Kwota | `core/include/budzet/Wyjatki.hpp`, `core/include/budzet/Kwota.hpp`, `core/src/Kwota.cpp` | 26 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
 | Claude | testy klasy Kwota | `tests/TestKwota.cpp` | uruchomienie lokalnie i w CI; przegląd przypadków brzegowych |
+| Claude | funkcje pomocnicze, klasy Kategoria, Transakcja, Ewidencja i nowe wyjątki | `core/include/budzet/Tekst.hpp`, `Kategoria.hpp`, `Transakcja.hpp`, `Ewidencja.hpp`, `Wyjatki.hpp`, `core/src/Tekst.cpp`, `Kategoria.cpp`, `Transakcja.cpp`, `Ewidencja.cpp` | 41 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
+| Claude | testy | `tests/TestTekst.cpp`, `TestKategoria.cpp`, `TestTransakcja.cpp`, `TestEwidencja.cpp` | uruchomienie lokalnie i w CI; przegląd przypadków brzegowych |

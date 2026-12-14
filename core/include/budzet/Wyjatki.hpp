@@ -19,4 +19,23 @@ namespace budzet {
         explicit NieprawidlowaKwota(const std::string& opis) : BladBudzetu(opis) {}
     };
 
+    /// Zgłaszany przy próbie utworzenia kategorii z niepoprawną nazwą.
+    class NieprawidlowaKategoria : public BladBudzetu {
+    public:
+        explicit NieprawidlowaKategoria(const std::string& opis) : BladBudzetu(opis) {}
+    };
+
+    /// Zgłaszany przy próbie utworzenia transakcji z niepoprawnymi danymi.
+    class NieprawidlowaTransakcja : public BladBudzetu {
+    public:
+        explicit NieprawidlowaTransakcja(const std::string& opis) : BladBudzetu(opis) {}
+    };
+    
+    /// Zgłaszany przy niedozwolonej operacji na ewidencji, np. dodaniu kategorii,
+    /// która już istnieje, albo usunięciu transakcji o nieznanym identyfikatorze.
+    class BladEwidencji : public BladBudzetu {
+    public:
+        explicit BladEwidencji(const std::string& opis) : BladBudzetu(opis) {}
+    };
+
 } // namespace budzet
