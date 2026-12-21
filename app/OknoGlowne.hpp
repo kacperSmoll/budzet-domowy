@@ -25,4 +25,5 @@ private:
 
     budzet::Ewidencja& ewidencja_;
     std::chrono::year_month miesiac_;
+    bool jasnyMotyw_ = false;
 };
