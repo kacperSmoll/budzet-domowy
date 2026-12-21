@@ -40,6 +40,7 @@ target_link_libraries(imgui PUBLIC glfw OpenGL::GL)
 # --- Program ---
 add_executable(budzet_app
         main.cpp
+        DanePrzykladowe.cpp
 )
 
 # Nazwa pliku: BudzetDomowy.exe; program okienkowy (bez okna konsoli)
