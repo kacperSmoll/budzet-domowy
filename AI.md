@@ -19,3 +19,4 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | testy | `tests/TestTekst.cpp`, `TestKategoria.cpp`, `TestTransakcja.cpp`, `TestEwidencja.cpp` | uruchomienie lokalnie i w CI; przegląd przypadków brzegowych |
 | Claude | funkcje do dat | `core/include/budzet/Daty.hpp`, `core/src/Daty.cpp`, `tests/TestDaty.cpp` | testy jednostkowe uruchomione lokalnie i w CI |
 | Claude | okno programu (GLFW, Dear ImGui) | `app/CMakeLists.txt`, `app/main.cpp` | budowanie lokalne i w CI, ręczne uruchomienie programu, sprawdzenie zależności `dumpbin /dependents` |
+| Claude | ekran z tabelą transakcji i przykładowe dane | `app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`, `app/DanePrzykladowe.hpp`, `app/DanePrzykladowe.cpp`, `app/main.cpp` | budowanie lokalne i w CI, ręczne przetestowanie ekranu |
