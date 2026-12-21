@@ -76,6 +76,16 @@ void OknoGlowne::rysujWyborMiesiaca() {
     if (ImGui::Button("Bieżący miesiąc")) {
         miesiac_ = biezacyMiesiac();
     }
+    ImGui::SameLine();
+    if (ImGui::Checkbox("Jasny motyw", &jasnyMotyw_)) {
+        // Checkbox zwraca true w klatce, w której zmieniono jego stan;
+        // jasnyMotyw_ ma już wtedy nową wartość.
+        if (jasnyMotyw_) {
+            ImGui::StyleColorsLight();
+        } else {
+            ImGui::StyleColorsDark();
+        }
+    }
 }
 
 void OknoGlowne::rysujTabeleTransakcji(const std::vector<WpisEwidencji>& wpisy) {
