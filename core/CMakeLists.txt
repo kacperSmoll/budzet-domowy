@@ -6,6 +6,7 @@ add_library(budzet_core
         src/Kategoria.cpp
         src/Transakcja.cpp
         src/Ewidencja.cpp
+        src/Daty.cpp
 )
 
 target_include_directories(budzet_core PUBLIC include)
