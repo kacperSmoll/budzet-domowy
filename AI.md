@@ -17,3 +17,5 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | testy klasy Kwota | `tests/TestKwota.cpp` | uruchomienie lokalnie i w CI; przegląd przypadków brzegowych |
 | Claude | funkcje pomocnicze, klasy Kategoria, Transakcja, Ewidencja i nowe wyjątki | `core/include/budzet/Tekst.hpp`, `Kategoria.hpp`, `Transakcja.hpp`, `Ewidencja.hpp`, `Wyjatki.hpp`, `core/src/Tekst.cpp`, `Kategoria.cpp`, `Transakcja.cpp`, `Ewidencja.cpp` | 41 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
 | Claude | testy | `tests/TestTekst.cpp`, `TestKategoria.cpp`, `TestTransakcja.cpp`, `TestEwidencja.cpp` | uruchomienie lokalnie i w CI; przegląd przypadków brzegowych |
+| Claude | funkcje do dat | `core/include/budzet/Daty.hpp`, `core/src/Daty.cpp`, `tests/TestDaty.cpp` | testy jednostkowe uruchomione lokalnie i w CI |
+| Claude | okno programu (GLFW, Dear ImGui) | `app/CMakeLists.txt`, `app/main.cpp` | budowanie lokalne i w CI, ręczne uruchomienie programu, sprawdzenie zależności `dumpbin /dependents` |

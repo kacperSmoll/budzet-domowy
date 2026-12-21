@@ -20,8 +20,9 @@ Programowanie Obiektowe (AGH, AiR, 2026/2027).
 - Git,
 - Visual Studio Build Tools 2022 lub 2026 z obciążeniem „Programowanie aplikacji klasycznych w C++”,
 - CMake 3.24 lub nowszy (dołączony do Build Tools).
+- Karta graficzna lub sterownik obsługujący OpenGL 3.0 (każdy współczesny komputer z Windows)
 
-GoogleTest jest pobierany automatycznie przy pierwszej konfiguracji (wymaga internetu).
+Biblioteki zewnętrzne (GoogleTest, GLFW, Dear ImGui) są pobierane automatycznie przy pierwszej konfiguracji (wymaga internetu).
 
 W **x64 Native Tools Command Prompt for VS** (lub Developer PowerShell for VS), w katalogu projektu:
 
@@ -36,7 +37,7 @@ Uruchomienie zbudowanego programu:
 build\app\Release\BudzetDomowy.exe
 ```
 
-Obecnie jest to tymczasowa wersja konsolowa; interfejs graficzny zostanie dodany w kolejnych wersjach.
+Program otwiera okno z interfejsem graficznym.
 
 ## Pobranie gotowego programu
 
@@ -71,6 +72,14 @@ _Do uzupełnienia._
 | Dziedziczenie | `BladBudzetu` → `NieprawidlowaKwota`, `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji` (`core/include/budzet/Wyjatki.hpp`) | klasy pochodne określają rodzaj błędu, a wspólna baza pozwala obsłużyć wszystkie błędy programu jednym blokiem `catch` |
 | Obsługa błędów | `Wyjatki.hpp` oraz konstruktory i metody klas domenowych | własne wyjątki z opisem błędu zgłaszane konsekwentnie przy każdej próbie utworzenia obiektu z niepoprawnych danych lub wykonania niedozwolonej operacji |
 
+## Biblioteki zewnętrzne
+
+| Biblioteka | Wersja | Licencja | Do czego |
+|---|---|---|---|
+| [Dear ImGui](https://github.com/ocornut/imgui) | 1.91.6 | MIT | interfejs graficzny |
+| [GLFW](https://www.glfw.org/) | 3.4 | zlib | okno systemowe, obsługa myszy i klawiatury |
+| [GoogleTest](https://github.com/google/googletest) | 1.17.0 | BSD-3-Clause | testy jednostkowe |
+
 ## Rejestr użycia LLM
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
 |---|---|---|
@@ -91,3 +100,5 @@ _Do uzupełnienia._
 | `core/include/budzet/Transakcja.hpp`, `core/src/Transakcja.cpp`, `tests/TestTransakcja.cpp` | Claude | wygenerowana klasa i testy; sprawdzone uruchomieniem testów |
 | `core/include/budzet/Ewidencja.hpp`, `core/src/Ewidencja.cpp`, `tests/TestEwidencja.cpp` | Claude | wygenerowana klasa i testy; sprawdzone uruchomieniem 19 testów |
 | `core/include/budzet/Wyjatki.hpp` – `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji` | Claude | wygenerowane klasy wyjątków; sprawdzone testami |
+| `core/include/budzet/Daty.hpp`, `core/src/Daty.cpp`, `tests/TestDaty.cpp` | Claude | wygenerowane funkcje i testy; sprawdzone uruchomieniem testów |
+| `app/CMakeLists.txt`, `app/main.cpp` – okno GUI | Claude | wygenerowana konfiguracja bibliotek GUI i kod okna; sprawdzone budowaniem, uruchomieniem programu i `dumpbin /dependents` |
