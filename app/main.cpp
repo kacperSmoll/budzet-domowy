@@ -1,5 +1,4 @@
 // Wygenerowane z pomocą: Claude – okno programu (GLFW + OpenGL 3 + Dear ImGui)
-#include <chrono>
 #include <filesystem>
 
 #include <GLFW/glfw3.h>
@@ -7,8 +6,8 @@
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 
-#include "budzet/Daty.hpp"
-#include "budzet/Wersja.hpp"
+#include "DanePrzykladowe.hpp"
+#include "OknoGlowne.hpp"
 
 namespace {
 
@@ -25,31 +24,6 @@ void ustawCzcionke(ImGuiIO& io) {
     } else {
         io.Fonts->AddFontDefault();
     }
-}
-
-/// Rysuje zawartość okna. Na razie tylko ekran powitalny; w kolejnym kroku
-/// pojawi się tu tabela transakcji.
-void rysujOkno() {
-    // Okno ImGui wypełnia całe okno systemowe.
-    const ImGuiViewport* widok = ImGui::GetMainViewport();
-    ImGui::SetNextWindowPos(widok->WorkPos);
-    ImGui::SetNextWindowSize(widok->WorkSize);
-    ImGui::Begin("Budżet domowy", nullptr,
-                 ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove
-                     | ImGuiWindowFlags_NoSavedSettings);
-
-    ImGui::Text("Budżet domowy z raportami, wersja %s", budzet::wersjaProgramu().c_str());
-    ImGui::Separator();
-
-    // Data według zegara systemowego (UTC), wystarczająca do ekranu powitalnego.
-    const std::chrono::year_month_day dzisiaj{
-        std::chrono::floor<std::chrono::days>(std::chrono::system_clock::now())};
-    ImGui::Text("Dzisiaj: %s", budzet::daty::doTekstu(dzisiaj).c_str());
-    ImGui::Text("Bieżący miesiąc: %s",
-                budzet::daty::doTekstu(dzisiaj.year() / dzisiaj.month()).c_str());
-    ImGui::TextUnformatted("Test polskich znaków: Zażółć gęślą jaźń. ZAŻÓŁĆ GĘŚLĄ JAŹŃ.");
-
-    ImGui::End();
 }
 
 } // namespace
@@ -82,6 +56,10 @@ int main() {
     ImGui_ImplGlfw_InitForOpenGL(okno, true);
     ImGui_ImplOpenGL3_Init(wersjaGlsl);
 
+    // Dane i ekran główny. Ewidencja musi istnieć tak długo jak ekran, który z niej korzysta.
+    budzet::Ewidencja ewidencja = utworzDanePrzykladowe();
+    OknoGlowne oknoGlowne(ewidencja);
+
     // Pętla główna: obsługa zdarzeń, zbudowanie interfejsu, narysowanie klatki.
     while (!glfwWindowShouldClose(okno)) {
         glfwPollEvents();
@@ -90,7 +68,7 @@ int main() {
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        rysujOkno();
+        oknoGlowne.rysuj();
 
         ImGui::Render();
         int szerokosc = 0;

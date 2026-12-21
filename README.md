@@ -102,3 +102,5 @@ _Do uzupełnienia._
 | `core/include/budzet/Wyjatki.hpp` – `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji` | Claude | wygenerowane klasy wyjątków; sprawdzone testami |
 | `core/include/budzet/Daty.hpp`, `core/src/Daty.cpp`, `tests/TestDaty.cpp` | Claude | wygenerowane funkcje i testy; sprawdzone uruchomieniem testów |
 | `app/CMakeLists.txt`, `app/main.cpp` – okno GUI | Claude | wygenerowana konfiguracja bibliotek GUI i kod okna; sprawdzone budowaniem, uruchomieniem programu i `dumpbin /dependents` |
+| `app/DanePrzykladowe.hpp`, `app/DanePrzykladowe.cpp` | Claude | wygenerowane przykładowe dane (tymczasowe); sprawdzone uruchomieniem programu |
+| `app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`, zmiany w `app/main.cpp` | Claude | wygenerowany ekran z tabelą transakcji; sprawdzony ręcznie (przełączanie miesięcy, miesiąc bez transakcji, kolory kwot) |
