@@ -2,19 +2,24 @@
 #include "OknoGlowne.hpp"
 
 #include <string>
+#include <utility>
 
 #include <imgui.h>
 
 #include "budzet/Daty.hpp"
 #include "budzet/Wersja.hpp"
+#include "budzet/Wyjatki.hpp"
 
 using budzet::Kwota;
 using budzet::WpisEwidencji;
 
 namespace {
 
+constexpr const char* tytulPotwierdzenia = "Usuwanie transakcji";
+
 const ImVec4 kolorPrzychodu{0.40f, 0.85f, 0.40f, 1.0f};
 const ImVec4 kolorWydatku{0.95f, 0.45f, 0.45f, 1.0f};
+const ImVec4 kolorBledu{0.95f, 0.45f, 0.45f, 1.0f};
 
 /// Kwota ze znakiem i walutą, np. "+5 200,00 zł" albo "-45,99 zł".
 std::string kwotaDoWyswietlenia(Kwota wplywNaSaldo) {
@@ -31,8 +36,15 @@ void tekstDoPrawej(const ImVec4& kolor, const std::string& tekst) {
 
 } // namespace
 
-OknoGlowne::OknoGlowne(budzet::Ewidencja& ewidencja)
-    : ewidencja_(ewidencja), miesiac_(biezacyMiesiac()) {}
+OknoGlowne::OknoGlowne(budzet::Ewidencja& ewidencja, budzet::RepozytoriumDanych& repozytorium,
+                       std::optional<std::string> bladWczytywania)
+    : ewidencja_(ewidencja), repozytorium_(repozytorium), miesiac_(biezacyMiesiac()) {
+    if (bladWczytywania) {
+        zapisWlaczony_ = false;
+        komunikatBledu_ = std::move(*bladWczytywania)
+                          + " Zapis jest wyłączony, żeby nie nadpisać pliku z danymi.";
+    }
+}
 
 void OknoGlowne::rysuj() {
     // Okno ImGui wypełnia całe okno systemowe.
@@ -47,7 +59,7 @@ void OknoGlowne::rysuj() {
     ImGui::Separator();
     ImGui::Spacing();
 
-    rysujWyborMiesiaca();
+    rysujPasekNarzedzi();
     ImGui::Spacing();
 
     const std::vector<WpisEwidencji> wpisy = ewidencja_.wpisyZMiesiaca(miesiac_);
@@ -55,13 +67,26 @@ void OknoGlowne::rysuj() {
         ImGui::TextDisabled("Brak transakcji w tym miesiącu.");
     } else {
         rysujTabeleTransakcji(wpisy);
-        ImGui::Text("Liczba transakcji: %zu", wpisy.size());
     }
+    rysujStopke(wpisy.size());
+
+    // Okienka (popupy) rysujemy poza tabelą, na poziomie głównego okna.
+    if (formularz_.rysuj(ewidencja_)) {
+        zapiszDane();
+    }
+    rysujPotwierdzenieUsuniecia();
 
     ImGui::End();
 }
 
-void OknoGlowne::rysujWyborMiesiaca() {
+void OknoGlowne::rysujPasekNarzedzi() {
+    if (ImGui::Button("Dodaj transakcję")) {
+        formularz_.otworzDoDodania();
+    }
+    ImGui::SameLine();
+    ImGui::TextUnformatted("   ");
+    ImGui::SameLine();
+
     // ImGui::ArrowButton zwraca true w klatce, w której przycisk kliknięto.
     if (ImGui::ArrowButton("##poprzedniMiesiac", ImGuiDir_Left)) {
         miesiac_ -= std::chrono::months{1};
@@ -76,10 +101,9 @@ void OknoGlowne::rysujWyborMiesiaca() {
     if (ImGui::Button("Bieżący miesiąc")) {
         miesiac_ = biezacyMiesiac();
     }
+
     ImGui::SameLine();
     if (ImGui::Checkbox("Jasny motyw", &jasnyMotyw_)) {
-        // Checkbox zwraca true w klatce, w której zmieniono jego stan;
-        // jasnyMotyw_ ma już wtedy nową wartość.
         if (jasnyMotyw_) {
             ImGui::StyleColorsLight();
         } else {
@@ -91,21 +115,24 @@ void OknoGlowne::rysujWyborMiesiaca() {
 void OknoGlowne::rysujTabeleTransakcji(const std::vector<WpisEwidencji>& wpisy) {
     const ImGuiTableFlags flagi = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg
                                   | ImGuiTableFlags_ScrollY;
-    // Wysokość tabeli: całe dostępne miejsce poza jedną linią na podsumowanie pod tabelą.
-    const ImVec2 rozmiar{0.0f, -ImGui::GetFrameHeightWithSpacing()};
+    // Wysokość tabeli: całe dostępne miejsce poza dwiema liniami na stopkę.
+    const ImVec2 rozmiar{0.0f, -2.0f * ImGui::GetFrameHeightWithSpacing()};
 
-    if (!ImGui::BeginTable("transakcje", 4, flagi, rozmiar)) {
+    if (!ImGui::BeginTable("transakcje", 5, flagi, rozmiar)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1); // nagłówek widoczny przy przewijaniu
     ImGui::TableSetupColumn("Data", ImGuiTableColumnFlags_WidthFixed, 110.0f);
-    ImGui::TableSetupColumn("Kategoria", ImGuiTableColumnFlags_WidthFixed, 170.0f);
+    ImGui::TableSetupColumn("Kategoria", ImGuiTableColumnFlags_WidthFixed, 200.0f);
     ImGui::TableSetupColumn("Opis", ImGuiTableColumnFlags_WidthStretch);
     ImGui::TableSetupColumn("Kwota", ImGuiTableColumnFlags_WidthFixed, 150.0f);
+    ImGui::TableSetupColumn("Akcje", ImGuiTableColumnFlags_WidthFixed, 130.0f);
     ImGui::TableHeadersRow();
 
     for (const WpisEwidencji& wpis : wpisy) {
         const budzet::Transakcja& t = wpis.transakcja;
+        // Unikalne ID wiersza, żeby przyciski "Edytuj"/"Usuń" w różnych wierszach się nie myliły.
+        ImGui::PushID(static_cast<int>(wpis.id));
         ImGui::TableNextRow();
 
         ImGui::TableNextColumn();
@@ -121,9 +148,74 @@ void OknoGlowne::rysujTabeleTransakcji(const std::vector<WpisEwidencji>& wpisy) 
         const Kwota wplyw = t.wplywNaSaldo();
         tekstDoPrawej(wplyw.jestDodatnia() ? kolorPrzychodu : kolorWydatku,
                       kwotaDoWyswietlenia(wplyw));
+
+        ImGui::TableNextColumn();
+        if (ImGui::SmallButton("Edytuj")) {
+            formularz_.otworzDoEdycji(wpis, ewidencja_);
+        }
+        ImGui::SameLine();
+        if (ImGui::SmallButton("Usuń")) {
+            doUsuniecia_ = wpis.id;
+            otworzPotwierdzenie_ = true;
+        }
+
+        ImGui::PopID();
     }
 
     ImGui::EndTable();
+}
+
+void OknoGlowne::rysujPotwierdzenieUsuniecia() {
+    if (otworzPotwierdzenie_) {
+        ImGui::OpenPopup(tytulPotwierdzenia);
+        otworzPotwierdzenie_ = false;
+    }
+
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing,
+                            ImVec2(0.5f, 0.5f));
+    if (!ImGui::BeginPopupModal(tytulPotwierdzenia, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        return;
+    }
+
+    ImGui::TextUnformatted("Czy na pewno usunąć tę transakcję?");
+    ImGui::Spacing();
+    if (ImGui::Button("Usuń", ImVec2(120.0f, 0.0f))) {
+        if (doUsuniecia_) {
+            try {
+                ewidencja_.usunTransakcje(*doUsuniecia_);
+                zapiszDane();
+            } catch (const budzet::BladBudzetu& e) {
+                komunikatBledu_ = e.what();
+            }
+        }
+        doUsuniecia_.reset();
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Anuluj", ImVec2(120.0f, 0.0f))) {
+        doUsuniecia_.reset();
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
+}
+
+void OknoGlowne::rysujStopke(std::size_t liczbaTransakcji) {
+    ImGui::Text("Liczba transakcji w miesiącu: %zu", liczbaTransakcji);
+    if (!komunikatBledu_.empty()) {
+        ImGui::TextColored(kolorBledu, "%s", komunikatBledu_.c_str());
+    }
+}
+
+void OknoGlowne::zapiszDane() {
+    if (!zapisWlaczony_) {
+        return;
+    }
+    try {
+        repozytorium_.zapisz(ewidencja_); // wywołanie polimorficzne przez interfejs
+        komunikatBledu_.clear();
+    } catch (const budzet::BladDanych& e) {
+        komunikatBledu_ = e.what();
+    }
 }
 
 std::chrono::year_month OknoGlowne::biezacyMiesiac() {
