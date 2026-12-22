@@ -20,3 +20,5 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | funkcje do dat | `core/include/budzet/Daty.hpp`, `core/src/Daty.cpp`, `tests/TestDaty.cpp` | testy jednostkowe uruchomione lokalnie i w CI |
 | Claude | okno programu (GLFW, Dear ImGui) | `app/CMakeLists.txt`, `app/main.cpp` | budowanie lokalne i w CI, ręczne uruchomienie programu, sprawdzenie zależności `dumpbin /dependents` |
 | Claude | ekran z tabelą transakcji i przykładowe dane | `app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`, `app/DanePrzykladowe.hpp`, `app/DanePrzykladowe.cpp`, `app/main.cpp` | budowanie lokalne i w CI, ręczne przetestowanie ekranu |
+| Claude | odczyt dat, zapis i odczyt danych w JSON, wyjątek BladDanych | `core/include/budzet/Daty.hpp`, `RepozytoriumDanych.hpp`, `RepozytoriumJSON.hpp`, `Wyjatki.hpp`, `core/src/Daty.cpp`, `RepozytoriumJSON.cpp`, `core/CMakeLists.txt` | 20 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
+| Claude | testy repozytorium | `tests/TestRepozytoriumJSON.cpp` | uruchomienie lokalnie i w CI |

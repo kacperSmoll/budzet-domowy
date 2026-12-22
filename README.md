@@ -69,8 +69,9 @@ _Do uzupełnienia._
 |---|---|---|
 | Hermetyzacja | `Kwota`, `Kategoria`, `Transakcja`, `Ewidencja` (`core/include/budzet/`, `core/src/`) | dane są w prywatnych polach; `Kwota` tworzy się tylko przez `zGroszy()` i `zTekstu()`, konstruktory `Kategoria` i `Transakcja` odrzucają niepoprawne dane, a `Ewidencja` udostępnia dane tylko do odczytu i zmienia je wyłącznie metodami, które pilnują spójności (unikalne kategorie, istniejąca kategoria transakcji) |
 | Kompozycja | `Transakcja`, `Ewidencja` (`core/include/budzet/Transakcja.hpp`, `Ewidencja.hpp`) | transakcja składa się z obiektów `Kwota` i `Kategoria`; ewidencja zawiera kolekcje kategorii i transakcji i zarządza nimi |
-| Dziedziczenie | `BladBudzetu` → `NieprawidlowaKwota`, `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji` (`core/include/budzet/Wyjatki.hpp`) | klasy pochodne określają rodzaj błędu, a wspólna baza pozwala obsłużyć wszystkie błędy programu jednym blokiem `catch` |
+| Dziedziczenie | `BladBudzetu` → `NieprawidlowaKwota`, `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji`, `BladDanych` (`core/include/budzet/Wyjatki.hpp`); `RepozytoriumDanych` → `RepozytoriumJSON` | klasy pochodne wyjątków określają rodzaj błędu, a wspólna baza pozwala obsłużyć wszystkie błędy jednym blokiem `catch`; `RepozytoriumJSON` realizuje interfejs repozytorium |
 | Obsługa błędów | `Wyjatki.hpp` oraz konstruktory i metody klas domenowych | własne wyjątki z opisem błędu zgłaszane konsekwentnie przy każdej próbie utworzenia obiektu z niepoprawnych danych lub wykonania niedozwolonej operacji |
+| Abstrakcja | `RepozytoriumDanych` (`core/include/budzet/RepozytoriumDanych.hpp`) | interfejs z czysto wirtualnymi metodami `wczytaj()` i `zapisz()`; reszta programu nie zależy od formatu pliku, a nowy sposób zapisu wymaga tylko nowej klasy pochodnej |
 
 ## Biblioteki zewnętrzne
 
@@ -79,6 +80,7 @@ _Do uzupełnienia._
 | [Dear ImGui](https://github.com/ocornut/imgui) | 1.91.6 | MIT | interfejs graficzny |
 | [GLFW](https://www.glfw.org/) | 3.4 | zlib | okno systemowe, obsługa myszy i klawiatury |
 | [GoogleTest](https://github.com/google/googletest) | 1.17.0 | BSD-3-Clause | testy jednostkowe |
+| [nlohmann/json](https://github.com/nlohmann/json) | 3.12.0 | MIT | zapis i odczyt danych w formacie JSON |
 
 ## Rejestr użycia LLM
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
@@ -104,3 +106,6 @@ _Do uzupełnienia._
 | `app/CMakeLists.txt`, `app/main.cpp` – okno GUI | Claude | wygenerowana konfiguracja bibliotek GUI i kod okna; sprawdzone budowaniem, uruchomieniem programu i `dumpbin /dependents` |
 | `app/DanePrzykladowe.hpp`, `app/DanePrzykladowe.cpp` | Claude | wygenerowane przykładowe dane (tymczasowe); sprawdzone uruchomieniem programu |
 | `app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`, zmiany w `app/main.cpp` | Claude | wygenerowany ekran z tabelą transakcji; sprawdzony ręcznie (przełączanie miesięcy, miesiąc bez transakcji, kolory kwot) |
+| `core/.../Daty.hpp`, `core/src/Daty.cpp` – `zTekstu()` | Claude | wygenerowana funkcja i 4 testy; sprawdzone uruchomieniem testów |
+| `core/include/budzet/RepozytoriumDanych.hpp`, `RepozytoriumJSON.hpp`, `core/src/RepozytoriumJSON.cpp`, wyjątek `BladDanych` | Claude | wygenerowany interfejs, klasa i wyjątek; sprawdzone 16 testami |
+| `tests/TestRepozytoriumJSON.cpp` | Claude | wygenerowane testy, w tym uszkodzone i niepoprawne pliki; sprawdzone uruchomieniem lokalnie i w CI |
