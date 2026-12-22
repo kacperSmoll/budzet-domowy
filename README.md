@@ -38,6 +38,8 @@ build\app\Release\BudzetDomowy.exe
 ```
 
 Program otwiera okno z interfejsem graficznym.
+Dane są zapisywane automatycznie po każdej zmianie w pliku `%APPDATA%\BudzetDomowy\dane.json`.
+Przy pierwszym uruchomieniu program tworzy zestaw domyślnych kategorii.
 
 ## Pobranie gotowego programu
 
@@ -72,6 +74,7 @@ _Do uzupełnienia._
 | Dziedziczenie | `BladBudzetu` → `NieprawidlowaKwota`, `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji`, `BladDanych` (`core/include/budzet/Wyjatki.hpp`); `RepozytoriumDanych` → `RepozytoriumJSON` | klasy pochodne wyjątków określają rodzaj błędu, a wspólna baza pozwala obsłużyć wszystkie błędy jednym blokiem `catch`; `RepozytoriumJSON` realizuje interfejs repozytorium |
 | Obsługa błędów | `Wyjatki.hpp` oraz konstruktory i metody klas domenowych | własne wyjątki z opisem błędu zgłaszane konsekwentnie przy każdej próbie utworzenia obiektu z niepoprawnych danych lub wykonania niedozwolonej operacji |
 | Abstrakcja | `RepozytoriumDanych` (`core/include/budzet/RepozytoriumDanych.hpp`) | interfejs z czysto wirtualnymi metodami `wczytaj()` i `zapisz()`; reszta programu nie zależy od formatu pliku, a nowy sposób zapisu wymaga tylko nowej klasy pochodnej |
+| Polimorfizm | `OknoGlowne` (`app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`) korzysta z `RepozytoriumDanych&`, za którym stoi `RepozytoriumJSON` | ekran wywołuje `wczytaj()` i `zapisz()` przez interfejs; o tym, która implementacja się wykona, decyduje obiekt przekazany w `main()`, więc zmiana formatu zapisu nie wymaga zmian w GUI |
 
 ## Biblioteki zewnętrzne
 
@@ -109,3 +112,5 @@ _Do uzupełnienia._
 | `core/.../Daty.hpp`, `core/src/Daty.cpp` – `zTekstu()` | Claude | wygenerowana funkcja i 4 testy; sprawdzone uruchomieniem testów |
 | `core/include/budzet/RepozytoriumDanych.hpp`, `RepozytoriumJSON.hpp`, `core/src/RepozytoriumJSON.cpp`, wyjątek `BladDanych` | Claude | wygenerowany interfejs, klasa i wyjątek; sprawdzone 16 testami |
 | `tests/TestRepozytoriumJSON.cpp` | Claude | wygenerowane testy, w tym uszkodzone i niepoprawne pliki; sprawdzone uruchomieniem lokalnie i w CI |
+| `Transakcja::zTekstu()` i 5 testów w `tests/TestTransakcja.cpp` | Claude | wygenerowana metoda i testy; sprawdzone uruchomieniem testów |
+| `app/FormularzTransakcji.hpp`, `app/FormularzTransakcji.cpp`, `app/DomyslneKategorie.*`, zmiany w `app/OknoGlowne.*` i `app/main.cpp` | Claude | wygenerowany formularz, usuwanie z potwierdzeniem, wczytywanie i zapis danych; sprawdzone ręcznie (dodawanie, edycja, usuwanie, błędne dane, ponowne uruchomienie, uszkodzony plik) |

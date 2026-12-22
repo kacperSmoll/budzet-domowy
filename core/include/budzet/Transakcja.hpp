@@ -26,6 +26,14 @@ namespace budzet {
         Transakcja(std::chrono::year_month_day data, Kwota kwota, Kategoria kategoria,
                    std::string_view opis = "");
 
+        /// Tworzy transakcję z tekstu wpisanego przez użytkownika, np. w formularzu.
+        /// Data w formacie "RRRR-MM-DD", kwota jak w Kwota::zTekstu (np. "45,99").
+        /// @throws NieprawidlowaTransakcja gdy data ma zły format lub nie istnieje,
+        ///         NieprawidlowaKwota gdy kwota ma zły format; pozostałe reguły
+        ///         sprawdza konstruktor (np. kwota musi być dodatnia).
+        static Transakcja zTekstu(std::string_view data, std::string_view kwota, Kategoria kategoria,
+                                  std::string_view opis = "");
+
         std::chrono::year_month_day data() const noexcept { return data_; }
         Kwota kwota() const noexcept { return kwota_; }
         const Kategoria& kategoria() const noexcept { return kategoria_; }

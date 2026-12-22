@@ -1,13 +1,18 @@
 // Wygenerowane z pomocą: Claude – okno programu (GLFW + OpenGL 3 + Dear ImGui)
+#include <cstdlib>
 #include <filesystem>
+#include <optional>
+#include <string>
 
 #include <GLFW/glfw3.h>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 
-#include "DanePrzykladowe.hpp"
+#include "DomyslneKategorie.hpp"
 #include "OknoGlowne.hpp"
+#include "budzet/RepozytoriumJSON.hpp"
+#include "budzet/Wyjatki.hpp"
 
 namespace {
 
@@ -24,6 +29,23 @@ void ustawCzcionke(ImGuiIO& io) {
     } else {
         io.Fonts->AddFontDefault();
     }
+}
+
+/// Ścieżka pliku z danymi: %APPDATA%\BudzetDomowy\dane.json, czyli standardowe
+/// miejsce na dane programów w Windows. Gdy zmiennej APPDATA nie ma, plik
+/// powstaje w bieżącym katalogu.
+std::filesystem::path sciezkaPlikuDanych() {
+#ifdef _WIN32
+    // Wersja "szeroka" (wchar_t) poprawnie obsługuje polskie znaki w nazwie użytkownika.
+    wchar_t* appdata = nullptr;
+    std::size_t dlugosc = 0;
+    if (_wdupenv_s(&appdata, &dlugosc, L"APPDATA") == 0 && appdata != nullptr) {
+        const std::filesystem::path katalog(appdata);
+        std::free(appdata);
+        return katalog / "BudzetDomowy" / "dane.json";
+    }
+#endif
+    return "dane.json";
 }
 
 } // namespace
@@ -56,9 +78,22 @@ int main() {
     ImGui_ImplGlfw_InitForOpenGL(okno, true);
     ImGui_ImplOpenGL3_Init(wersjaGlsl);
 
-    // Dane i ekran główny. Ewidencja musi istnieć tak długo jak ekran, który z niej korzysta.
-    budzet::Ewidencja ewidencja = utworzDanePrzykladowe();
-    OknoGlowne oknoGlowne(ewidencja);
+    // Wczytanie danych. Przy pierwszym uruchomieniu pliku jeszcze nie ma,
+    // więc zaczynamy od pustej ewidencji z domyślnymi kategoriami.
+    budzet::RepozytoriumJSON repozytorium(sciezkaPlikuDanych());
+    budzet::Ewidencja ewidencja;
+    std::optional<std::string> bladWczytywania;
+    try {
+        ewidencja = repozytorium.wczytaj();
+        if (ewidencja.kategorie().empty()) {
+            dodajDomyslneKategorie(ewidencja);
+        }
+    } catch (const budzet::BladDanych& e) {
+        bladWczytywania = e.what();
+    }
+
+    // Ewidencja i repozytorium muszą istnieć tak długo jak ekran, który z nich korzysta.
+    OknoGlowne oknoGlowne(ewidencja, repozytorium, bladWczytywania);
 
     // Pętla główna: obsługa zdarzeń, zbudowanie interfejsu, narysowanie klatki.
     while (!glfwWindowShouldClose(okno)) {

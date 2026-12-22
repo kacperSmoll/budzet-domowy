@@ -79,3 +79,32 @@ TEST(Transakcja, OpisOMaksymalnejDlugosciJestPoprawny) {
 TEST(Transakcja, WyjatekJestTakzeBledemBudzetu) {
     EXPECT_THROW(Transakcja(2026y / December / 1, Kwota(), jedzenie), budzet::BladBudzetu);
 }
+
+// --- Tworzenie z tekstu (formularz) ---
+
+TEST(TransakcjaZTekstu, TworzyTransakcjeZDanychFormularza) {
+    const Transakcja t = Transakcja::zTekstu("2026-12-05", "45,99", jedzenie, "Biedronka");
+    EXPECT_EQ(t.data(), 2026y / December / 5);
+    EXPECT_EQ(t.kwota(), Kwota::zGroszy(4599));
+    EXPECT_EQ(t.kategoria(), jedzenie);
+    EXPECT_EQ(t.opis(), "Biedronka");
+}
+
+TEST(TransakcjaZTekstu, PomijaSpacjeWokolDaty) {
+    EXPECT_EQ(Transakcja::zTekstu(" 2026-12-05 ", "10", jedzenie).data(), 2026y / December / 5);
+}
+
+TEST(TransakcjaZTekstu, NieprawidlowaDataZglaszaWyjatek) {
+    EXPECT_THROW(Transakcja::zTekstu("05.12.2026", "10", jedzenie), NieprawidlowaTransakcja);
+    EXPECT_THROW(Transakcja::zTekstu("2026-02-30", "10", jedzenie), NieprawidlowaTransakcja);
+    EXPECT_THROW(Transakcja::zTekstu("", "10", jedzenie), NieprawidlowaTransakcja);
+}
+
+TEST(TransakcjaZTekstu, NieprawidlowaKwotaZglaszaWyjatek) {
+    EXPECT_THROW(Transakcja::zTekstu("2026-12-05", "abc", jedzenie), budzet::NieprawidlowaKwota);
+    EXPECT_THROW(Transakcja::zTekstu("2026-12-05", "", jedzenie), budzet::NieprawidlowaKwota);
+}
+
+TEST(TransakcjaZTekstu, KwotaZerowaZglaszaWyjatek) {
+    EXPECT_THROW(Transakcja::zTekstu("2026-12-05", "0", jedzenie), NieprawidlowaTransakcja);
+}

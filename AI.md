@@ -22,3 +22,5 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | ekran z tabelą transakcji i przykładowe dane | `app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`, `app/DanePrzykladowe.hpp`, `app/DanePrzykladowe.cpp`, `app/main.cpp` | budowanie lokalne i w CI, ręczne przetestowanie ekranu |
 | Claude | odczyt dat, zapis i odczyt danych w JSON, wyjątek BladDanych | `core/include/budzet/Daty.hpp`, `RepozytoriumDanych.hpp`, `RepozytoriumJSON.hpp`, `Wyjatki.hpp`, `core/src/Daty.cpp`, `RepozytoriumJSON.cpp`, `core/CMakeLists.txt` | 20 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
 | Claude | testy repozytorium | `tests/TestRepozytoriumJSON.cpp` | uruchomienie lokalnie i w CI |
+| Claude | tworzenie transakcji z tekstu | `core/include/budzet/Transakcja.hpp`, `core/src/Transakcja.cpp`, `tests/TestTransakcja.cpp` | 5 testów jednostkowych |
+| Claude | formularz transakcji, zapis i odczyt danych w GUI | `app/FormularzTransakcji.*`, `app/DomyslneKategorie.*`, `app/OknoGlowne.*`, `app/main.cpp` | budowanie lokalne i w CI, ręczne przetestowanie wszystkich operacji |

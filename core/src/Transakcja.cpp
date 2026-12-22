@@ -2,7 +2,8 @@
 #include "budzet/Transakcja.hpp"
 
 #include <utility>
-
+#include <string>
+#include "budzet/Daty.hpp"
 #include "budzet/Tekst.hpp"
 #include "budzet/Wyjatki.hpp"
 
@@ -26,6 +27,16 @@ namespace budzet {
 
     Kwota Transakcja::wplywNaSaldo() const noexcept {
         return rodzaj() == RodzajOperacji::Przychod ? kwota_ : Kwota() - kwota_;
+    }
+
+    Transakcja Transakcja::zTekstu(std::string_view data, std::string_view kwota, Kategoria kategoria,
+                               std::string_view opis) {
+        const auto dataTransakcji = daty::zTekstu(tekst::przytnij(data));
+        if (!dataTransakcji) {
+            throw NieprawidlowaTransakcja("Nieprawidłowa data \"" + std::string(data)
+                                          + "\", oczekiwany format RRRR-MM-DD");
+        }
+        return Transakcja(*dataTransakcji, Kwota::zTekstu(kwota), std::move(kategoria), opis);
     }
 
 } // namespace budzet
