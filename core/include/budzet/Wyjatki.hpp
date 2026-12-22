@@ -38,4 +38,11 @@ namespace budzet {
         explicit BladEwidencji(const std::string& opis) : BladBudzetu(opis) {}
     };
 
+    /// Zgłaszany, gdy danych nie da się odczytać z pliku (np. plik jest uszkodzony)
+    /// albo zapisać do pliku (np. brak uprawnień).
+    class BladDanych : public BladBudzetu {
+    public:
+        explicit BladDanych(const std::string& opis) : BladBudzetu(opis) {}
+    };
+
 } // namespace budzet
