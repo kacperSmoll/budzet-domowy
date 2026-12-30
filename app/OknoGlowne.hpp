@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "FormularzTransakcji.hpp"
+#include "OknoImportu.hpp"
 #include "budzet/Ewidencja.hpp"
 #include "budzet/RepozytoriumDanych.hpp"
 
@@ -42,9 +43,11 @@ private:
     bool jasnyMotyw_ = false;
 
     FormularzTransakcji formularz_;
+    OknoImportu oknoImportu_;
     std::optional<budzet::IdTransakcji> doUsuniecia_;
     bool otworzPotwierdzenie_ = false;
 
     bool zapisWlaczony_ = true;
     std::string komunikatBledu_;
+    std::string komunikatInfo_;
 };

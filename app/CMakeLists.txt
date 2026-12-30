@@ -43,6 +43,8 @@ add_executable(budzet_app
         DomyslneKategorie.cpp
         FormularzTransakcji.cpp
         OknoGlowne.cpp
+        OknoImportu.cpp
+        WyborPliku.cpp
 )
 
 # Nazwa pliku: BudzetDomowy.exe; program okienkowy (bez okna konsoli)
@@ -52,6 +54,10 @@ set_target_properties(budzet_app PROPERTIES
 )
 
 target_link_libraries(budzet_app PRIVATE budzet_core imgui)
+# comdlg32: biblioteka Windows z systemowym oknem wyboru pliku
+if(WIN32)
+    target_link_libraries(budzet_app PRIVATE comdlg32)
+endif()
 
 if(MSVC)
     target_compile_options(budzet_app PRIVATE /W4 /permissive-)

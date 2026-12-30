@@ -74,6 +74,11 @@ void OknoGlowne::rysuj() {
     if (formularz_.rysuj(ewidencja_)) {
         zapiszDane();
     }
+    if (const auto wynik = oknoImportu_.rysuj(ewidencja_)) {
+        zapiszDane();
+        miesiac_ = wynik->miesiac; // pokaż miesiąc z zaimportowanymi transakcjami
+        komunikatInfo_ = "Zaimportowano transakcji: " + std::to_string(wynik->liczbaTransakcji);
+    }
     rysujPotwierdzenieUsuniecia();
 
     ImGui::End();
@@ -82,6 +87,10 @@ void OknoGlowne::rysuj() {
 void OknoGlowne::rysujPasekNarzedzi() {
     if (ImGui::Button("Dodaj transakcję")) {
         formularz_.otworzDoDodania();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Importuj wyciąg")) {
+        oknoImportu_.otworz(ewidencja_);
     }
     ImGui::SameLine();
     ImGui::TextUnformatted("   ");
@@ -115,8 +124,8 @@ void OknoGlowne::rysujPasekNarzedzi() {
 void OknoGlowne::rysujTabeleTransakcji(const std::vector<WpisEwidencji>& wpisy) {
     const ImGuiTableFlags flagi = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg
                                   | ImGuiTableFlags_ScrollY;
-    // Wysokość tabeli: całe dostępne miejsce poza dwiema liniami na stopkę.
-    const ImVec2 rozmiar{0.0f, -2.0f * ImGui::GetFrameHeightWithSpacing()};
+    // Wysokość tabeli: całe dostępne miejsce poza trzema liniami na stopkę.
+    const ImVec2 rozmiar{0.0f, -3.0f * ImGui::GetFrameHeightWithSpacing()};
 
     if (!ImGui::BeginTable("transakcje", 5, flagi, rozmiar)) {
         return;
@@ -201,6 +210,9 @@ void OknoGlowne::rysujPotwierdzenieUsuniecia() {
 
 void OknoGlowne::rysujStopke(std::size_t liczbaTransakcji) {
     ImGui::Text("Liczba transakcji w miesiącu: %zu", liczbaTransakcji);
+    if (!komunikatInfo_.empty()) {
+        ImGui::TextColored(kolorPrzychodu, "%s", komunikatInfo_.c_str());
+    }
     if (!komunikatBledu_.empty()) {
         ImGui::TextColored(kolorBledu, "%s", komunikatBledu_.c_str());
     }
