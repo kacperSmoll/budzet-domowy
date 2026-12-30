@@ -20,6 +20,9 @@ add_executable(budzet_testy
         TestEwidencja.cpp
         TestDaty.cpp
         TestRepozytoriumJSON.cpp
+        TestCSV.cpp
+        TestImporterWyciagu.cpp
+        TestImporterOgolny.cpp
 )
 
 target_link_libraries(budzet_testy PRIVATE budzet_core GTest::gtest_main)

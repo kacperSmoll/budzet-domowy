@@ -3,6 +3,7 @@
 
 #include <stdexcept>
 #include <string>
+#include <cstddef>
 
 namespace budzet {
 
@@ -43,6 +44,20 @@ namespace budzet {
     class BladDanych : public BladBudzetu {
     public:
         explicit BladDanych(const std::string& opis) : BladBudzetu(opis) {}
+    };
+
+    /// Zgłaszany, gdy pliku z wyciągiem nie da się zaimportować. Przechowuje numer
+    /// wiersza pliku, w którym wystąpił błąd (liczony od 1), żeby użytkownik mógł go znaleźć.
+    class BladImportu : public BladBudzetu {
+    public:
+        BladImportu(std::size_t numerWiersza, const std::string& opis)
+            : BladBudzetu("Wiersz " + std::to_string(numerWiersza) + ": " + opis),
+              numerWiersza_(numerWiersza) {}
+
+        std::size_t numerWiersza() const noexcept { return numerWiersza_; }
+
+    private:
+        std::size_t numerWiersza_;
     };
 
 } // namespace budzet
