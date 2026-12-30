@@ -18,6 +18,7 @@ add_library(budzet_core
         src/Ewidencja.cpp
         src/Daty.cpp
         src/RepozytoriumJSON.cpp
+        src/CSV.cpp
 )
 
 target_include_directories(budzet_core PUBLIC include)
