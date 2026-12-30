@@ -19,6 +19,7 @@ add_library(budzet_core
         src/Daty.cpp
         src/RepozytoriumJSON.cpp
         src/CSV.cpp
+        src/ImporterWyciagu.cpp
 )
 
 target_include_directories(budzet_core PUBLIC include)
