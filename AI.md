@@ -24,3 +24,5 @@ Szczegółowy rejestr per plik znajduje się również w README.md.
 | Claude | testy repozytorium | `tests/TestRepozytoriumJSON.cpp` | uruchomienie lokalnie i w CI |
 | Claude | tworzenie transakcji z tekstu | `core/include/budzet/Transakcja.hpp`, `core/src/Transakcja.cpp`, `tests/TestTransakcja.cpp` | 5 testów jednostkowych |
 | Claude | formularz transakcji, zapis i odczyt danych w GUI | `app/FormularzTransakcji.*`, `app/DomyslneKategorie.*`, `app/OknoGlowne.*`, `app/main.cpp` | budowanie lokalne i w CI, ręczne przetestowanie wszystkich operacji |
+| Claude | import wyciągów CSV: parser, interfejs importera, importer formatu ogólnego, wyjątek BladImportu | `core/include/budzet/CSV.hpp`, `ImporterWyciagu.hpp`, `ImporterOgolny.hpp`, `Wyjatki.hpp`, `core/src/CSV.cpp`, `ImporterWyciagu.cpp`, `ImporterOgolny.cpp` | 27 testów jednostkowych uruchomionych lokalnie i w CI, przegląd kodu |
+| Claude | testy importu i przykładowy plik | `tests/TestCSV.cpp`, `TestImporterWyciagu.cpp`, `TestImporterOgolny.cpp`, `data/przyklad-wyciagu.csv` | uruchomienie lokalnie i w CI |
