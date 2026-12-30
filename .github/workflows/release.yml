@@ -32,6 +32,7 @@ jobs:
           New-Item -ItemType Directory -Path $nazwa | Out-Null
           Copy-Item build/app/Release/BudzetDomowy.exe $nazwa/
           Copy-Item README.md $nazwa/
+          Copy-Item data/przyklad-wyciagu.csv $nazwa/
           Compress-Archive -Path $nazwa -DestinationPath "$nazwa.zip"
 
       - name: Publikacja wydania

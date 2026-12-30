@@ -41,6 +41,21 @@ Program otwiera okno z interfejsem graficznym.
 Dane są zapisywane automatycznie po każdej zmianie w pliku `%APPDATA%\BudzetDomowy\dane.json`.
 Przy pierwszym uruchomieniu program tworzy zestaw domyślnych kategorii.
 
+## Import wyciągu bankowego
+
+Przycisk **Importuj wyciąg** wczytuje operacje z pliku CSV. Obsługiwany format ogólny
+(kodowanie UTF-8, separator `;`):
+
+```
+data;kwota;opis
+2026-12-05;-45,99;Biedronka
+2026-12-10;5 200,00;Wynagrodzenie
+```
+
+Kwota ujemna oznacza wydatek, dodatnia – wpływ. Przed importem program pokazuje podgląd
+i pozwala wybrać kategorie dla wpływów i wydatków. Przykładowy plik: `data/przyklad-wyciagu.csv`
+(dołączony też do paczki wydania).
+
 ## Pobranie gotowego programu
 
 Gotowe paczki znajdują się w zakładce **Releases** repozytorium, jako pliki
@@ -74,7 +89,7 @@ _Do uzupełnienia._
 | Dziedziczenie | `BladBudzetu` → `NieprawidlowaKwota`, `NieprawidlowaKategoria`, `NieprawidlowaTransakcja`, `BladEwidencji`, `BladDanych`, `BladImportu` (`core/include/budzet/Wyjatki.hpp`); `RepozytoriumDanych` → `RepozytoriumJSON`; `ImporterWyciagu` → `ImporterOgolny` | klasy pochodne wyjątków określają rodzaj błędu (`BladImportu` dodatkowo przechowuje numer wiersza), a wspólna baza pozwala obsłużyć wszystkie błędy jednym blokiem `catch`; klasy repozytorium i importera realizują interfejsy |
 | Obsługa błędów | `Wyjatki.hpp` oraz konstruktory i metody klas domenowych | własne wyjątki z opisem błędu zgłaszane konsekwentnie przy każdej próbie utworzenia obiektu z niepoprawnych danych lub wykonania niedozwolonej operacji |
 | Abstrakcja | `RepozytoriumDanych` (`core/include/budzet/RepozytoriumDanych.hpp`), `ImporterWyciagu` (`core/include/budzet/ImporterWyciagu.hpp`) | interfejsy z czysto wirtualnymi metodami; reszta programu nie zależy od formatu pliku z danymi ani od formatu wyciągu banku, a nowy format wymaga tylko nowej klasy pochodnej |
-| Polimorfizm | `OknoGlowne` (`app/OknoGlowne.hpp`, `app/OknoGlowne.cpp`) korzysta z `RepozytoriumDanych&`, za którym stoi `RepozytoriumJSON` | ekran wywołuje `wczytaj()` i `zapisz()` przez interfejs; o tym, która implementacja się wykona, decyduje obiekt przekazany w `main()`, więc zmiana formatu zapisu nie wymaga zmian w GUI |
+| Polimorfizm | `OknoGlowne` (`app/OknoGlowne.*`) korzysta z `RepozytoriumDanych&`; `OknoImportu` (`app/OknoImportu.*`) przechowuje formaty jako `std::vector<std::unique_ptr<ImporterWyciagu>>` | wywołania `zapisz()`, `wczytaj()`, `importuj()` i `nazwa()` idą przez interfejs, a wykonuje się kod konkretnej klasy (`RepozytoriumJSON`, `ImporterOgolny`); nowy format pliku lub banku nie wymaga zmian w GUI |
 
 ## Biblioteki zewnętrzne
 
@@ -117,3 +132,5 @@ _Do uzupełnienia._
 | `core/include/budzet/CSV.hpp`, `core/src/CSV.cpp`, `tests/TestCSV.cpp` | Claude | wygenerowana funkcja i 8 testów; sprawdzone uruchomieniem testów |
 | `core/include/budzet/ImporterWyciagu.hpp`, `core/src/ImporterWyciagu.cpp`, `tests/TestImporterWyciagu.cpp`, wyjątek `BladImportu` | Claude | wygenerowany interfejs, funkcja, wyjątek i 5 testów; sprawdzone uruchomieniem testów |
 | `core/include/budzet/ImporterOgolny.hpp`, `core/src/ImporterOgolny.cpp`, `tests/TestImporterOgolny.cpp`, `data/przyklad-wyciagu.csv` | Claude | wygenerowana klasa, 14 testów i przykładowy plik; sprawdzone uruchomieniem testów |
+| `app/OknoImportu.hpp`, `app/OknoImportu.cpp`, `app/WyborPliku.hpp`, `app/WyborPliku.cpp`, zmiany w `app/OknoGlowne.*` i `app/CMakeLists.txt` | Claude | wygenerowane okno importu i wybór pliku; sprawdzone ręcznie (import przykładowego pliku, plik z błędem, ponowne uruchomienie) |
+| `.github/workflows/release.yml` – przykładowy plik w paczce | Claude | wygenerowana zmiana; do sprawdzenia przy najbliższym wydaniu |
