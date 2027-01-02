@@ -4,7 +4,7 @@ Aplikacja desktopowa w C++ z interfejsem graficznym (Dear ImGui + ImPlot) dla os
 które chcą kontrolować swoje domowe finanse. Projekt na przedmiot Zaawansowane
 Programowanie Obiektowe (AGH, AiR, 2026/2027).
 
-> Status: w trakcie realizacji.
+> Status: wersja 0.2.0 – ewidencja transakcji w GUI, zapis danych, import wyciągów CSV.
 
 ## Funkcje
 - ewidencja przychodów i wydatków w kategoriach,
