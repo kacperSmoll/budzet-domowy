@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.24)
 set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
 
 project(BudzetDomowy
-        VERSION 0.1.0
+        VERSION 0.2.0
         DESCRIPTION "Budżet domowy z raportami"
         LANGUAGES CXX
 )
